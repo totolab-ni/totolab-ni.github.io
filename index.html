@@ -388,12 +388,15 @@
     .game { display: grid; overflow: hidden; position: relative; padding: 0; --accent: #F07A1A; }
     .game::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; z-index: 1; background: linear-gradient(90deg, var(--accent), var(--macaw-yellow)); }
     @media (min-width: 960px) { .game { grid-template-columns: 1.15fr 1fr; } }
-    .game-media { position: relative; background: #1A1420; display: grid; align-content: start; gap: 10px; padding: 12px; }
+    .game-media { position: relative; background: #1A1420; display: grid; align-content: center; gap: 10px; padding: 12px; }
     .game-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
-    .game-media .shot-2 { display: none; }
-    @media (min-width: 960px) { .game-media .shot-2 { display: block; } }
+    .game-hero { position: relative; }
+    .game-hero::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; background: linear-gradient(180deg, rgba(26, 20, 32, 0.55), transparent 45%); }
+    .game-media .game-logo { position: absolute; z-index: 1; left: 50%; top: 8%; width: 58%; aspect-ratio: auto; transform: translateX(-50%); border-radius: 4px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7); }
+    .game-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .game-thumbs img { border-radius: 6px; }
     .game-media .soon {
-      position: absolute; top: 24px; left: 24px; z-index: 1;
+      position: absolute; bottom: 12px; left: 12px; z-index: 1;
       font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       padding: 6px 10px; border-radius: 6px; background: var(--macaw-yellow); color: var(--navy);
       box-shadow: 3px 3px 0 var(--navy);
@@ -919,9 +922,16 @@
 
         <article class="card game reveal">
           <div class="game-media">
-            <span class="soon" data-i18n="games.soon">Próximamente</span>
-            <img src="assets/games/foxgun-menu.webp" alt="Menú principal de FOXGUN en pixel art: una ardilla y una zorra a los lados de un letrero de madera" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
-            <img class="shot-2" src="assets/games/foxgun-escenarios.webp" alt="Selector de escenarios: cantina, granja, pantano, mina, fábrica y casino" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="game-hero">
+              <span class="soon" data-i18n="games.soon">Próximamente</span>
+              <img class="game-logo" src="assets/games/foxgun-logo.webp" alt="FOXGUN" width="782" height="217" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-cantina.webp" alt="Escenario Cantina La Bellota Rota de noche, en pixel art 3D" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+            <div class="game-thumbs">
+              <img src="assets/games/foxgun-personajes.webp" alt="Selección de personajes: diez luchadores y un extra" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-arena.webp" alt="Partida en la arena: una ardilla y un mapache se enfrentan" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
           </div>
           <div class="game-body">
             <div class="project-top">
@@ -1343,8 +1353,10 @@
           'games.title': 'Our first video game is on its way',
           'games.lead': 'At TotoLab we also make games. The first one is FOXGUN, and we are building it step by step.',
           'games.soon': 'Coming soon',
-          'games.alt1': 'FOXGUN pixel art main menu: a squirrel and a fox beside a wooden sign',
-          'games.alt2': 'Stage select: saloon, farm, swamp, mine, factory and casino',
+          'games.alt1': 'The Broken Acorn saloon stage at night, in 3D pixel art',
+          'games.alt2': 'Character select: ten fighters and one extra',
+          'games.alt3': 'Arena match: a squirrel and a raccoon face off',
+          'games.alt4': 'Four-player split screen',
           'g1.k': 'Satirical 2.5D pixel art action · PC',
           'g1.d': 'A squirrel owes the devil and has to pay it off with bullets. Pixel art characters in a 3D world, sharp humor and frantic matches to play with friends on the same couch.',
           'g1.m1': 'Arena',
