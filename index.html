@@ -197,6 +197,13 @@
       .header-cta { display: inline-flex; }
       .menu-btn, .mobile-nav, .mobile-nav.open { display: none; }
     }
+    .nav a { white-space: nowrap; }
+    @media (min-width: 960px) and (max-width: 1199px) {
+      .nav { padding-left: 12px; }
+      .nav ul { gap: 0; }
+      .nav a { padding: 0 7px; font-size: 0.85rem; }
+      .header-cta { padding: 0 12px; }
+    }
 
     /* ---------- Hero ---------- */
     .hero { position: relative; background: var(--navy); color: var(--cream); overflow: hidden; isolation: isolate; }
@@ -377,6 +384,33 @@
     .oss-meta .ico { width: 15px; height: 15px; color: var(--success); }
     .oss-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .oss-actions .btn { flex: 1 1 170px; min-height: 46px; padding: 0 18px; font-size: 0.95rem; }
+    /* Videojuegos: tarjeta destacada con capturas pixel art */
+    .game { display: grid; overflow: hidden; position: relative; padding: 0; --accent: #F07A1A; }
+    .game::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; z-index: 1; background: linear-gradient(90deg, var(--accent), var(--macaw-yellow)); }
+    @media (min-width: 960px) { .game { grid-template-columns: 1.15fr 1fr; } }
+    .game-media { position: relative; background: #1A1420; display: grid; align-content: center; gap: 10px; padding: 12px; }
+    .game-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
+    .game-hero { position: relative; }
+    .game-hero::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; background: linear-gradient(180deg, rgba(26, 20, 32, 0.55), transparent 45%); }
+    .game-media .game-logo { position: absolute; z-index: 1; left: 50%; top: 8%; width: 58%; aspect-ratio: auto; transform: translateX(-50%); border-radius: 4px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7); }
+    .game-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .game-thumbs img { border-radius: 6px; }
+    .game-media .soon {
+      position: absolute; bottom: 12px; left: 12px; z-index: 1;
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 10px; border-radius: 6px; background: var(--macaw-yellow); color: var(--navy);
+      box-shadow: 3px 3px 0 var(--navy);
+    }
+    .game-body { display: flex; flex-direction: column; padding: 28px; }
+    .game-body .project-top { margin-bottom: 14px; align-items: center; }
+    .game-body h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; }
+    .game-body .kind { margin-top: 4px; font-size: 0.9rem; font-weight: 600; color: var(--muted-fg); }
+    .game-body p.desc { margin-top: 14px; color: var(--muted-fg); font-size: 0.975rem; }
+    .game-modes { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .game-modes li { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; font-size: 0.92rem; color: var(--muted-fg); }
+    .game-modes .num { grid-row: span 2; font-family: var(--mono); font-size: 0.75rem; line-height: 1.9; color: var(--accent); }
+    .game-modes strong { color: var(--fg); font-weight: 700; }
+    .game-body .oss-actions { margin-top: auto; padding-top: 24px; }
     .btn-dark { background: var(--navy); color: var(--cream); }
     .btn-dark:hover { background: var(--navy-3); }
     @media (prefers-color-scheme: dark) {
@@ -598,6 +632,7 @@
           <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
           <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
           <li><a href="#codigo-abierto" data-i18n="nav.oss">Código abierto</a></li>
+          <li><a href="#juegos" data-i18n="nav.games">Juegos</a></li>
           <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
           <li><a href="#proceso" data-i18n="nav.process">Cómo trabajamos</a></li>
         </ul>
@@ -617,6 +652,7 @@
       <a href="#servicios" data-i18n="nav.services">Servicios</a>
       <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
       <a href="#codigo-abierto" data-i18n="nav.oss">Código abierto</a>
+      <a href="#juegos" data-i18n="nav.games">Juegos</a>
       <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
       <a href="#proceso" data-i18n="nav.process">Cómo trabajamos</a>
       <a href="#contacto" data-i18n="nav.contact">Contáctenos</a>
@@ -874,6 +910,57 @@
       </div>
     </section>
 
+    <!-- ================= JUEGOS ================= -->
+    <section class="section section-alt" id="juegos" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="games.eyebrow">Videojuegos</p>
+          <h2 id="games-title" data-i18n="games.title">Nuestro primer videojuego viene en camino</h2>
+          <p data-i18n="games.lead">En TotoLab también hacemos juegos. El primero es FOXGUN, y lo estamos construyendo paso a paso.</p>
+          <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <article class="card game reveal">
+          <div class="game-media">
+            <div class="game-hero">
+              <span class="soon" data-i18n="games.soon">Próximamente</span>
+              <img class="game-logo" src="assets/games/foxgun-logo.webp" alt="FOXGUN" width="782" height="217" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-cantina.webp" alt="Escenario Cantina La Bellota Rota de noche, en pixel art 3D" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+            <div class="game-thumbs">
+              <img src="assets/games/foxgun-personajes.webp" alt="Selección de personajes: diez luchadores y un extra" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-arena.webp" alt="Partida en la arena: una ardilla y un mapache se enfrentan" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/games/foxgun-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="game-body">
+            <div class="project-top">
+              <div class="oss-title">
+                <div class="project-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
+                <h3>FOXGUN</h3>
+              </div>
+              <span class="badge dev"><span class="pulse"></span><span data-i18n="badge.dev">En desarrollo</span></span>
+            </div>
+            <p class="kind" data-i18n="g1.k">Acción satírica en pixel art 2.5D · PC</p>
+            <p class="desc" data-i18n="g1.d">Una ardilla se endeuda con el diablo y tiene que pagar a balazos. Personajes pixel art en un mundo 3D, humor ácido y partidas frenéticas para jugar con amigos en el mismo sillón.</p>
+            <ul class="game-modes">
+              <li><span class="num">01</span><strong data-i18n="g1.m1">Arena</strong><span data-i18n="g1.m1d">Todos contra todos: hasta 8 luchadores, con pantalla dividida y bots.</span></li>
+              <li><span class="num">02</span><strong data-i18n="g1.m2">Carrera</strong><span data-i18n="g1.m2d">Carreras con armas y poderes en cada escenario.</span></li>
+              <li><span class="num">03</span><strong data-i18n="g1.m3">Historia</strong><span data-i18n="g1.m3d">Siete jefes, sus secuaces y una deuda que pagar.</span></li>
+            </ul>
+            <ul class="oss-meta">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Windows · macOS · Linux</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.steam">Acceso anticipado en Steam: próximamente</span></li>
+            </ul>
+            <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Pixel art</li></ul>
+            <div class="oss-actions">
+              <a class="btn btn-outline" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="g1.cta">Avísenme cuando salga</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ================= NOSOTROS ================= -->
     <section class="section" id="nosotros" aria-labelledby="about-title">
       <div class="wrap">
@@ -1050,6 +1137,7 @@
             <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
             <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
             <li><a href="#codigo-abierto" data-i18n="nav.oss">Código abierto</a></li>
+            <li><a href="#juegos" data-i18n="nav.games">Juegos</a></li>
             <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
             <li><a href="#contacto" data-i18n="nav.contact">Contáctenos</a></li>
           </ul>
@@ -1259,7 +1347,26 @@
           'link.code': 'View code',
           'img.oss1': 'assets/oss/mini-tools-en.webp',
           'img.oss2': 'assets/oss/scadlab-en.webp',
-          'support.page': 'See our Patreon page'
+          'support.page': 'See our Patreon page',
+          'nav.games': 'Games',
+          'games.eyebrow': 'Video games',
+          'games.title': 'Our first video game is on its way',
+          'games.lead': 'At TotoLab we also make games. The first one is FOXGUN, and we are building it step by step.',
+          'games.soon': 'Coming soon',
+          'games.alt1': 'The Broken Acorn saloon stage at night, in 3D pixel art',
+          'games.alt2': 'Character select: ten fighters and one extra',
+          'games.alt3': 'Arena match: a squirrel and a raccoon face off',
+          'games.alt4': 'Four-player split screen',
+          'g1.k': 'Satirical 2.5D pixel art action · PC',
+          'g1.d': 'A squirrel owes the devil and has to pay it off with bullets. Pixel art characters in a 3D world, sharp humor and frantic matches to play with friends on the same couch.',
+          'g1.m1': 'Arena',
+          'g1.m1d': 'Free-for-all: up to 8 fighters, with split screen and bots.',
+          'g1.m2': 'Race',
+          'g1.m2d': 'Races with weapons and power-ups in every stage.',
+          'g1.m3': 'Story',
+          'g1.m3d': 'Seven bosses, their henchmen and a debt to pay.',
+          'g1.steam': 'Steam Early Access: coming soon',
+          'g1.cta': 'Let me know when it launches'
         }
       };
       // Textos en español que no están en el HTML (solo los usa JS)
