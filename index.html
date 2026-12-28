@@ -385,16 +385,16 @@
     .oss-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .oss-actions .btn { flex: 1 1 170px; min-height: 46px; padding: 0 18px; font-size: 0.95rem; }
     /* Videojuegos: tarjeta destacada con capturas pixel art */
-    .game { display: grid; overflow: hidden; position: relative; padding: 0; --accent: #F07A1A; }
+    .game { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; position: relative; padding: 0; --accent: #F07A1A; }
     .game::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; z-index: 1; background: linear-gradient(90deg, var(--accent), var(--macaw-yellow)); }
-    @media (min-width: 960px) { .game { grid-template-columns: 1.15fr 1fr; } }
+    @media (min-width: 960px) { .game { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
     .game-media { position: relative; background: #1A1420; display: grid; align-content: center; gap: 10px; padding: 12px; }
     .game-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
     .game-hero { position: relative; }
-    .game-hero::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; background: linear-gradient(180deg, rgba(26, 20, 32, 0.55), transparent 45%); }
-    .game-media .game-logo { position: absolute; z-index: 1; left: 50%; top: 8%; width: 58%; aspect-ratio: auto; transform: translateX(-50%); border-radius: 4px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7); }
-    .game-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .game-thumbs img { border-radius: 6px; }
+    .game-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 600px) { .game-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .game-thumbs a { display: block; border-radius: 6px; }
+    .game-media .game-thumbs img { display: block; border-radius: 6px; image-rendering: auto; }
     .game-media .soon {
       position: absolute; bottom: 12px; left: 12px; z-index: 1;
       font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -402,7 +402,7 @@
       box-shadow: 3px 3px 0 var(--navy);
     }
     .game-body { display: flex; flex-direction: column; padding: 28px; }
-    .game-body .project-top { margin-bottom: 14px; align-items: center; }
+    .game-body .project-top { margin-bottom: 14px; align-items: center; flex-wrap: wrap; gap: 12px; }
     .game-body h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; }
     .game-body .kind { margin-top: 4px; font-size: 0.9rem; font-weight: 600; color: var(--muted-fg); }
     .game-body p.desc { margin-top: 14px; color: var(--muted-fg); font-size: 0.975rem; }
@@ -916,7 +916,7 @@
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="games.eyebrow">Videojuegos</p>
           <h2 id="games-title" data-i18n="games.title">Nuestro primer videojuego viene en camino</h2>
-          <p data-i18n="games.lead">En TotoLab también hacemos juegos. El primero es FOXGUN, y lo estamos construyendo paso a paso.</p>
+          <p data-i18n="games.lead">En TotoLab también hacemos juegos. El primero es ACORNFERNO, y se prepara para salir en Steam.</p>
           <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
 
@@ -924,20 +924,22 @@
           <div class="game-media">
             <div class="game-hero">
               <span class="soon" data-i18n="games.soon">Próximamente</span>
-              <img class="game-logo" src="assets/games/foxgun-logo.webp" alt="FOXGUN" width="782" height="217" loading="lazy" decoding="async">
-              <img src="assets/games/foxgun-cantina.webp" alt="Escenario Cantina La Bellota Rota de noche, en pixel art 3D" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/games/acornferno-portada.webp" alt="Portada de ACORNFERNO: la ardilla Nogal con una escopeta junto al diablo Don Brasas" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
             </div>
             <div class="game-thumbs">
-              <img src="assets/games/foxgun-personajes.webp" alt="Selección de personajes: diez luchadores y un extra" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async">
-              <img src="assets/games/foxgun-arena.webp" alt="Partida en la arena: una ardilla y un mapache se enfrentan" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async">
-              <img src="assets/games/foxgun-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async">
+              <a href="assets/games/acornferno-carrera-casino.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-carrera-casino.webp" alt="Carrera nocturna entre casinos con autos armados" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async"></a>
+              <a href="assets/games/acornferno-arena.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-arena.webp" alt="Partida de arena en el infierno, sobre un puente con lava" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async"></a>
+              <a href="assets/games/acornferno-mapa.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-mapa.webp" alt="Mapa del valle con los siete capítulos de la historia" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async"></a>
+              <a href="assets/games/acornferno-jefe.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-jefe.webp" alt="Pelea contra Tronco, el oso boxeador, en un ring" data-i18n-attr="alt:games.alt5" width="1280" height="720" loading="lazy" decoding="async"></a>
+              <a href="assets/games/acornferno-carrera-nieve.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-carrera-nieve.webp" alt="Carrera en la nieve con turbo y armas" data-i18n-attr="alt:games.alt6" width="1280" height="720" loading="lazy" decoding="async"></a>
+              <a href="assets/games/acornferno-pantalla-dividida.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt7" width="1280" height="720" loading="lazy" decoding="async"></a>
             </div>
           </div>
           <div class="game-body">
             <div class="project-top">
               <div class="oss-title">
                 <div class="project-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
-                <h3>FOXGUN</h3>
+                <h3>ACORNFERNO</h3>
               </div>
               <span class="badge dev"><span class="pulse"></span><span data-i18n="badge.dev">En desarrollo</span></span>
             </div>
@@ -945,12 +947,13 @@
             <p class="desc" data-i18n="g1.d">Una ardilla se endeuda con el diablo y tiene que pagar a balazos. Personajes pixel art en un mundo 3D, humor ácido y partidas frenéticas para jugar con amigos en el mismo sillón.</p>
             <ul class="game-modes">
               <li><span class="num">01</span><strong data-i18n="g1.m1">Arena</strong><span data-i18n="g1.m1d">Todos contra todos: hasta 8 luchadores, con pantalla dividida y bots.</span></li>
-              <li><span class="num">02</span><strong data-i18n="g1.m2">Carrera</strong><span data-i18n="g1.m2d">Carreras con armas y poderes en cada escenario.</span></li>
+              <li><span class="num">02</span><strong data-i18n="g1.m2">Carrera</strong><span data-i18n="g1.m2d">Ocho pistas, autos armados y nada de frenos.</span></li>
               <li><span class="num">03</span><strong data-i18n="g1.m3">Historia</strong><span data-i18n="g1.m3d">Siete jefes, sus secuaces y una deuda que pagar.</span></li>
             </ul>
             <ul class="oss-meta">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Windows · macOS · Linux</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.steam">Acceso anticipado en Steam: próximamente</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.steam">Muy pronto en Steam</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.age">Solo para mayores de 18 años</span></li>
             </ul>
             <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Pixel art</li></ul>
             <div class="oss-actions">
@@ -1351,21 +1354,25 @@
           'nav.games': 'Games',
           'games.eyebrow': 'Video games',
           'games.title': 'Our first video game is on its way',
-          'games.lead': 'At TotoLab we also make games. The first one is FOXGUN, and we are building it step by step.',
+          'games.lead': 'At TotoLab we also make games. The first one is ACORNFERNO, and it is getting ready for Steam.',
           'games.soon': 'Coming soon',
-          'games.alt1': 'The Broken Acorn saloon stage at night, in 3D pixel art',
-          'games.alt2': 'Character select: ten fighters and one extra',
-          'games.alt3': 'Arena match: a squirrel and a raccoon face off',
-          'games.alt4': 'Four-player split screen',
+          'games.alt1': 'ACORNFERNO cover: Nogal the squirrel with a shotgun next to Don Brasas, the devil',
+          'games.alt2': 'Night race among casinos with armed cars',
+          'games.alt3': 'Arena match in hell, on a bridge over lava',
+          'games.alt4': 'Valley map with the seven story chapters',
+          'games.alt5': 'Fight against Tronco, the boxing bear, in a ring',
+          'games.alt6': 'Snow race with turbo and weapons',
+          'games.alt7': 'Four-player split screen',
           'g1.k': 'Satirical 2.5D pixel art action · PC',
           'g1.d': 'A squirrel owes the devil and has to pay it off with bullets. Pixel art characters in a 3D world, sharp humor and frantic matches to play with friends on the same couch.',
           'g1.m1': 'Arena',
           'g1.m1d': 'Free-for-all: up to 8 fighters, with split screen and bots.',
           'g1.m2': 'Race',
-          'g1.m2d': 'Races with weapons and power-ups in every stage.',
+          'g1.m2d': 'Eight tracks, armed cars and zero brakes.',
           'g1.m3': 'Story',
           'g1.m3d': 'Seven bosses, their henchmen and a debt to pay.',
-          'g1.steam': 'Steam Early Access: coming soon',
+          'g1.steam': 'Coming soon to Steam',
+          'g1.age': 'Adults only (18+)',
           'g1.cta': 'Let me know when it launches'
         }
       };
