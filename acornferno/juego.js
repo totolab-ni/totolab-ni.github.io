@@ -81,7 +81,7 @@
   var suena = false, musica = null, fx = {};
   function toca(n, v) {
     if (!suena) return;
-    var a = fx[n] || (fx[n] = new Audio(A + 'audio/' + n + '.m4a'));
+    var a = fx[n] || (fx[n] = new Audio(A + 'audio/' + n + '.mp3'));
     a = a.paused ? a : a.cloneNode();
     a.volume = v || .5; a.currentTime = 0;
     var p = a.play(); if (p) p.catch(function () {});
@@ -89,7 +89,7 @@
   function ponMusica() {
     var trailer = !$('video-trailer').paused;
     if (suena && !trailer && !document.hidden) {
-      if (!musica) { musica = new Audio(A + 'audio/musica.m4a'); musica.loop = true; musica.volume = .3; }
+      if (!musica) { musica = new Audio(A + 'audio/musica.mp3'); musica.loop = true; musica.volume = .3; }
       var p = musica.play(); if (p) p.catch(function () {});
     } else if (musica) musica.pause();
   }
