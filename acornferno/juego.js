@@ -409,7 +409,9 @@
     try { localStorage.setItem('totolab-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { ponIdioma(b.dataset.lang); toca('ui_move', .6); }); });
-  var pedido = new URLSearchParams(location.search).get('lang'), guardado = null;
+  var q = new URLSearchParams(location.search), pedido = q.get('lang'), guardado = null;
+  if (MODOS[q.get('modo')]) modo = q.get('modo');               // enlaces desde la portada de TotoLab
+  if (porId[q.get('p')]) P.g = porId[q.get('p')];
   try { guardado = localStorage.getItem('totolab-lang'); } catch (e) {}
   ponIdioma(/^(es|en)$/.test(pedido) ? pedido : guardado || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
 

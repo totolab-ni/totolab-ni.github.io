@@ -384,34 +384,59 @@
     .oss-meta .ico { width: 15px; height: 15px; color: var(--success); }
     .oss-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .oss-actions .btn { flex: 1 1 170px; min-height: 46px; padding: 0 18px; font-size: 0.95rem; }
-    /* Videojuegos: tarjeta destacada con capturas pixel art */
-    .game { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; position: relative; padding: 0; --accent: #F07A1A; }
-    .game::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; z-index: 1; background: linear-gradient(90deg, var(--accent), var(--macaw-yellow)); }
-    @media (min-width: 960px) { .game { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
-    .game-media { position: relative; background: #1A1420; display: grid; align-content: center; gap: 10px; padding: 12px; }
-    .game-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
-    .game-hero { position: relative; }
-    .game-hero a { display: block; border-radius: 8px; }
-    .game-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (min-width: 600px) { .game-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .game-thumbs a { display: block; border-radius: 6px; }
-    .game-media .game-thumbs img { display: block; border-radius: 6px; image-rendering: auto; }
-    .game-media .soon {
-      position: absolute; bottom: 12px; left: 12px; z-index: 1;
-      font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 6px 10px; border-radius: 6px; background: var(--macaw-yellow); color: var(--navy);
-      box-shadow: 3px 3px 0 var(--navy);
+    /* Videojuegos: vitrina de ACORNFERNO, con la paleta y la letra del juego. Todo lleva a /acornferno/ */
+    @font-face { font-family: "Pixelify Acorn"; src: url(acornferno/assets/pixel.woff2) format("woff2"); font-display: swap; }
+    .games { --px: "Pixelify Acorn", var(--mono); --oro: #FFC83D; --brasa: #F0631E; --crema: #FFF1C9; --vino: #3A0F22; background: #170A1A; color: var(--crema); overflow: hidden; }
+    .games .section-head p:not(.eyebrow), .gintro p { color: #D9B9A6; }
+    .games .eyebrow { color: var(--oro); }
+    .games img, .games video { image-rendering: pixelated; }
+    .gbanner { position: relative; display: block; overflow: hidden; color: var(--crema); text-decoration: none; background: #170A1A; border-block: 5px solid var(--oro); }
+    .gbanner-art { width: 100%; height: clamp(440px, 46vw, 760px); object-fit: cover; object-position: 60% 30%; transition: transform 500ms steps(12); }
+    .gbanner:hover .gbanner-art { transform: scale(1.04); }
+    .gbanner-in { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; padding-block: 28px; }
+    .gbanner-logo { width: clamp(220px, 27vw, 400px); height: auto; margin-right: auto; }
+    .gbanner-soon { padding: 12px 20px; background: #170A1A; font: 400 1.15rem/1.25 var(--px); text-align: center; }
+    .gbanner-soon b { display: block; font-weight: 400; font-size: 1.4rem; color: var(--oro); }
+    .gpx { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 28px 12px; background: var(--oro); color: #241017; font: 400 1.4rem/1.1 var(--px); text-align: center; text-decoration: none; box-shadow: inset 0 -6px 0 var(--brasa); }
+    .gpx:hover, .gbanner:hover .gpx { background: var(--crema); }
+    .gpx-line { background: none; color: var(--crema); box-shadow: inset 0 0 0 3px var(--crema); padding-bottom: 8px; }
+    .gpx-line:hover { color: #241017; }
+    .gintro { display: grid; gap: 28px; padding-block: 48px; }
+    .gintro p { font-size: 1.2rem; max-width: 46ch; }
+    .gintro dl { margin: 0; }
+    .gintro dl div { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-bottom: 2px dashed rgba(255, 200, 61, .35); }
+    .gintro dt { font: 400 1.1rem/1.4 var(--px); color: var(--oro); }
+    .gintro dd { margin: 0; text-align: right; }
+    @media (min-width: 900px) { .gintro { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } }
+    .gmodes { display: grid; gap: 22px; }
+    @media (min-width: 900px) { .gmodes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .gmode { display: flex; flex-direction: column; background: var(--vino); color: var(--crema); text-decoration: none; transition: background-color 120ms; }
+    .gmode:hover { background: #571628; }
+    .gmode video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+    .gmode-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 4px; background: #170A1A; }
+    .gmode-thumbs img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: auto; }
+    .gmode-body { display: block; padding: 22px 22px 0; }
+    .gmode-body strong { display: block; margin-bottom: 8px; font: 400 2.1rem/1 var(--px); color: var(--oro); }
+    .gmode ul { margin: 14px 0 22px; padding: 0 22px 0 40px; font-size: .95rem; color: #E8CDB4; }
+    .gmode li::marker { content: "\25AA  "; color: var(--brasa); }
+    .gmode-go { margin-top: auto; padding: 14px 22px; background: #170A1A; box-shadow: inset 0 0 0 3px var(--vino); font: 400 1.2rem/1.2 var(--px); color: var(--oro); }
+    .gmode:hover .gmode-go { background: var(--oro); color: #241017; }
+    .gcast { padding-block: 56px 40px; }
+    .gcast h3 { font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.05 var(--px); color: var(--oro); letter-spacing: 0; }
+    .gcast-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin-top: 22px; }
+    .gcast-row a { display: grid; justify-items: center; padding: 6px 0 12px; overflow: hidden; background: var(--vino); color: var(--crema); font: 400 1rem/1 var(--px); text-decoration: none; }
+    .gcast-row i { width: 80px; height: 96px; margin-bottom: 8px; background: url(acornferno/assets/sprites/caras.webp) calc(var(--n) * -80px) 0; image-rendering: pixelated; }
+    .gcast-row a:hover { background: var(--brasa); color: #170A1A; }
+    .gcast-row a:hover i { animation: gsalto 420ms steps(5) infinite; }
+    @keyframes gsalto { 50% { transform: translateY(-7px); } }
+    .gend { display: flex; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 640px) {
+      .gbanner-art { height: 340px; object-position: 56% 0; }
+      .gbanner-in { position: static; flex-direction: column; align-items: stretch; text-align: center; padding-block: 0 24px; }
+      .gbanner-logo { width: 250px; margin: -70px auto 0; position: relative; }
+      .gend .gpx { flex: 1 1 100%; }
     }
-    .game-body { display: flex; flex-direction: column; padding: 28px; }
-    .game-body .project-top { margin-bottom: 14px; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .game-body h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; }
-    .game-body .kind { margin-top: 4px; font-size: 0.9rem; font-weight: 600; color: var(--muted-fg); }
-    .game-body p.desc { margin-top: 14px; color: var(--muted-fg); font-size: 0.975rem; }
-    .game-modes { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
-    .game-modes li { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; font-size: 0.92rem; color: var(--muted-fg); }
-    .game-modes .num { grid-row: span 2; font-family: var(--mono); font-size: 0.75rem; line-height: 1.9; color: var(--accent); }
-    .game-modes strong { color: var(--fg); font-weight: 700; }
-    .game-body .oss-actions { margin-top: auto; padding-top: 24px; }
+    @media (prefers-reduced-motion: reduce) { .gbanner-art, .gcast-row i { transition: none !important; animation: none !important; transform: none !important; } }
     .btn-dark { background: var(--navy); color: var(--cream); }
     .btn-dark:hover { background: var(--navy-3); }
     @media (prefers-color-scheme: dark) {
@@ -912,7 +937,7 @@
     </section>
 
     <!-- ================= JUEGOS ================= -->
-    <section class="section section-alt" id="juegos" aria-labelledby="games-title">
+    <section class="section games" id="juegos" aria-labelledby="games-title">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="games.eyebrow">Videojuegos</p>
@@ -920,49 +945,91 @@
           <p data-i18n="games.lead">En TotoLab también hacemos juegos. El primero es ACORNFERNO, y se prepara para salir en Steam.</p>
           <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
+      </div>
 
-        <article class="card game reveal">
-          <div class="game-media">
-            <div class="game-hero">
-              <span class="soon" data-i18n="games.soon">Próximamente</span>
-              <a href="acornferno/" data-i18n-attr="aria-label:g1.page" aria-label="Conocer ACORNFERNO"><img src="assets/games/acornferno-portada.webp" alt="Portada de ACORNFERNO: la ardilla Nogal con una escopeta junto al diablo Don Brasas" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async"></a>
-            </div>
-            <div class="game-thumbs">
-              <a href="assets/games/acornferno-carrera-casino.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-carrera-casino.webp" alt="Carrera nocturna entre casinos con autos armados" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async"></a>
-              <a href="assets/games/acornferno-arena.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-arena.webp" alt="Partida de arena en el infierno, sobre un puente con lava" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async"></a>
-              <a href="assets/games/acornferno-mapa.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-mapa.webp" alt="Mapa del valle con los siete capítulos de la historia" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async"></a>
-              <a href="assets/games/acornferno-jefe.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-jefe.webp" alt="Pelea contra Tronco, el oso boxeador, en un ring" data-i18n-attr="alt:games.alt5" width="1280" height="720" loading="lazy" decoding="async"></a>
-              <a href="assets/games/acornferno-carrera-nieve.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-carrera-nieve.webp" alt="Carrera en la nieve con turbo y armas" data-i18n-attr="alt:games.alt6" width="1280" height="720" loading="lazy" decoding="async"></a>
-              <a href="assets/games/acornferno-pantalla-dividida.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt7" width="1280" height="720" loading="lazy" decoding="async"></a>
-            </div>
+      <a class="gbanner" href="acornferno/">
+        <img class="gbanner-art" src="acornferno/assets/ilustracion.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="wrap gbanner-in">
+          <img class="gbanner-logo" src="acornferno/assets/logo.webp" alt="ACORNFERNO" width="1496" height="856" loading="lazy" decoding="async">
+          <span class="gbanner-soon"><b data-i18n="g1.steam">Próximamente en Steam</b> PC · Mac · Linux</span>
+          <span class="gpx" data-i18n="g1.page">Entrar y jugar</span>
+        </span>
+      </a>
+
+      <div class="wrap">
+        <div class="gintro reveal">
+          <p data-i18n="g1.d">Una ardilla se endeuda con el diablo y tiene que pagar a balazos. Personajes pixel art en un mundo 3D, humor ácido y partidas frenéticas para jugar con amigos en el mismo sillón.</p>
+          <dl>
+            <div><dt data-i18n="g1.f1">Género</dt><dd data-i18n="g1.f1d">Acción satírica en pixel art 2.5D</dd></div>
+            <div><dt data-i18n="g1.f2">Jugadores</dt><dd data-i18n="g1.f2d">Hasta 4 en el sillón y 8 en línea</dd></div>
+            <div><dt data-i18n="g1.f3">Estado</dt><dd data-i18n="g1.f3d">En desarrollo, hecho con Godot 4</dd></div>
+            <div><dt data-i18n="g1.f4">Edad</dt><dd data-i18n="g1.age">Solo para mayores de 18 años</dd></div>
+          </dl>
+        </div>
+
+        <div class="gmodes">
+            <a class="gmode" href="acornferno/?modo=historia#modos">
+              <video src="acornferno/assets/video/historia_es.mp4" data-i18n-attr="src:g1.vm3" poster="assets/games/acornferno-mapa.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+              <span class="gmode-thumbs">
+                <img src="assets/games/acornferno-mapa.webp" alt="Mapa del valle con los siete capítulos de la historia" data-i18n-attr="alt:games.alt4" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="assets/games/acornferno-jefe.webp" alt="Pelea contra Tronco, el oso boxeador, en un ring" data-i18n-attr="alt:games.alt5" width="1280" height="720" loading="lazy" decoding="async">
+              </span>
+              <span class="gmode-body">
+                <strong data-i18n="g1.m3">Historia</strong>
+                <span data-i18n="g1.m3d">Nogal debe siete almas. Cruza el valle, de la cantina al sótano del diablo, para pagarlas.</span>
+              </span>
+              <ul><li data-i18n="g1.m3a">Siete capítulos con su jefe</li><li data-i18n="g1.m3b">Secuaces, pistas y minijuegos</li><li data-i18n="g1.m3c">Tres finales</li></ul>
+              <span class="gmode-go" data-i18n="g1.m3go">Ver Historia</span>
+            </a>
+            <a class="gmode" href="acornferno/?modo=carrera#modos">
+              <video src="acornferno/assets/video/carrera_es.mp4" data-i18n-attr="src:g1.vm2" poster="assets/games/acornferno-carrera-casino.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+              <span class="gmode-thumbs">
+                <img src="assets/games/acornferno-carrera-casino.webp" alt="Carrera nocturna entre casinos con autos armados" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="assets/games/acornferno-carrera-nieve.webp" alt="Carrera en la nieve con turbo y armas" data-i18n-attr="alt:games.alt6" width="1280" height="720" loading="lazy" decoding="async">
+              </span>
+              <span class="gmode-body">
+                <strong data-i18n="g1.m2">Carrera</strong>
+                <span data-i18n="g1.m2d">Autos armados y cero frenos. Agarra armas en la pista y guarda el turbo para el final.</span>
+              </span>
+              <ul><li data-i18n="g1.m2a">Ocho pistas por todo el valle</li><li data-i18n="g1.m2b">Cada personaje con su auto</li><li data-i18n="g1.m2c">Hasta ocho corredores</li></ul>
+              <span class="gmode-go" data-i18n="g1.m2go">Ver Carrera</span>
+            </a>
+            <a class="gmode" href="acornferno/?modo=arena#modos">
+              <video src="acornferno/assets/video/arena_es.mp4" data-i18n-attr="src:g1.vm1" poster="assets/games/acornferno-arena.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+              <span class="gmode-thumbs">
+                <img src="assets/games/acornferno-arena.webp" alt="Partida de arena en el infierno, sobre un puente con lava" data-i18n-attr="alt:games.alt3" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="assets/games/acornferno-pantalla-dividida.webp" alt="Pantalla dividida para cuatro jugadores" data-i18n-attr="alt:games.alt7" width="1280" height="720" loading="lazy" decoding="async">
+              </span>
+              <span class="gmode-body">
+                <strong data-i18n="g1.m1">Arena</strong>
+                <span data-i18n="g1.m1d">Todos contra todos, sin tregua. El que cae, reaparece con intereses.</span>
+              </span>
+              <ul><li data-i18n="g1.m1a">Ocho peleadores, quince armas</li><li data-i18n="g1.m1b">Hasta cuatro en pantalla dividida</li><li data-i18n="g1.m1c">Hasta ocho en línea, con bots</li></ul>
+              <span class="gmode-go" data-i18n="g1.m1go">Ver Arena</span>
+            </a>
+        </div>
+
+        <div class="gcast reveal">
+          <h3 data-i18n="g1.cast">Conoce a los deudores</h3>
+          <div class="gcast-row">
+              <a href="acornferno/?p=nogal#plantel"><i style="--n:0"></i>Nogal</a>
+              <a href="acornferno/?p=tronco#plantel"><i style="--n:1"></i>Tronco</a>
+              <a href="acornferno/?p=morcon#plantel"><i style="--n:2"></i>Morcón</a>
+              <a href="acornferno/?p=tilin#plantel"><i style="--n:3"></i>Tilín</a>
+              <a href="acornferno/?p=quesito#plantel"><i style="--n:4"></i>Quesito</a>
+              <a href="acornferno/?p=sisa#plantel"><i style="--n:5"></i>Sisa</a>
+              <a href="acornferno/?p=garra#plantel"><i style="--n:6"></i>Garra</a>
+              <a href="acornferno/?p=vixa#plantel"><i style="--n:7"></i>Vixa</a>
+              <a href="acornferno/?p=topacio#plantel"><i style="--n:8"></i>Topacio</a>
+              <a href="acornferno/?p=zanca#plantel"><i style="--n:9"></i>Zanca</a>
+              <a href="acornferno/?p=brasas#plantel"><i style="--n:10"></i>Don Brasas</a>
           </div>
-          <div class="game-body">
-            <div class="project-top">
-              <div class="oss-title">
-                <div class="project-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
-                <h3>ACORNFERNO</h3>
-              </div>
-              <span class="badge dev"><span class="pulse"></span><span data-i18n="badge.dev">En desarrollo</span></span>
-            </div>
-            <p class="kind" data-i18n="g1.k">Acción satírica en pixel art 2.5D · PC</p>
-            <p class="desc" data-i18n="g1.d">Una ardilla se endeuda con el diablo y tiene que pagar a balazos. Personajes pixel art en un mundo 3D, humor ácido y partidas frenéticas para jugar con amigos en el mismo sillón.</p>
-            <ul class="game-modes">
-              <li><span class="num">01</span><strong data-i18n="g1.m1">Arena</strong><span data-i18n="g1.m1d">Todos contra todos: hasta 8 luchadores, con pantalla dividida y bots.</span></li>
-              <li><span class="num">02</span><strong data-i18n="g1.m2">Carrera</strong><span data-i18n="g1.m2d">Ocho pistas, autos armados y nada de frenos.</span></li>
-              <li><span class="num">03</span><strong data-i18n="g1.m3">Historia</strong><span data-i18n="g1.m3d">Siete jefes, sus secuaces y una deuda que pagar.</span></li>
-            </ul>
-            <ul class="oss-meta">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Windows · macOS · Linux</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.steam">Muy pronto en Steam</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="g1.age">Solo para mayores de 18 años</span></li>
-            </ul>
-            <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Pixel art</li></ul>
-            <div class="oss-actions">
-              <a class="btn btn-cta" href="acornferno/"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="g1.page">Conocer ACORNFERNO</span></a>
-              <a class="btn btn-outline" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="g1.cta">Avísenme cuando salga</span></a>
-            </div>
-          </div>
-        </article>
+        </div>
+
+        <div class="gend">
+          <a class="gpx" href="acornferno/" data-i18n="g1.page2">Ir a la página de ACORNFERNO</a>
+          <a class="gpx gpx-line" href="#contacto" data-i18n="g1.cta">Avísenme cuando salga</a>
+        </div>
       </div>
     </section>
 
@@ -1357,25 +1424,28 @@
           'games.eyebrow': 'Video games',
           'games.title': 'Our first video game is on its way',
           'games.lead': 'At TotoLab we also make games. The first one is ACORNFERNO, and it is getting ready for Steam.',
-          'games.soon': 'Coming soon',
-          'games.alt1': 'ACORNFERNO cover: Nogal the squirrel with a shotgun next to Don Brasas, the devil',
           'games.alt2': 'Night race among casinos with armed cars',
           'games.alt3': 'Arena match in hell, on a bridge over lava',
           'games.alt4': 'Valley map with the seven story chapters',
           'games.alt5': 'Fight against Tronco, the boxing bear, in a ring',
           'games.alt6': 'Snow race with turbo and weapons',
           'games.alt7': 'Four-player split screen',
-          'g1.k': 'Satirical 2.5D pixel art action · PC',
-          'g1.d': 'A squirrel owes the devil and has to pay it off with bullets. Pixel art characters in a 3D world, sharp humor and frantic matches to play with friends on the same couch.',
-          'g1.m1': 'Arena',
-          'g1.m1d': 'Free-for-all: up to 8 fighters, with split screen and bots.',
-          'g1.m2': 'Race',
-          'g1.m2d': 'Eight tracks, armed cars and zero brakes.',
-          'g1.m3': 'Story',
-          'g1.m3d': 'Seven bosses, their henchmen and a debt to pay.',
           'g1.steam': 'Coming soon to Steam',
-          'g1.age': 'Adults only (18+)',
-          'g1.page': 'Discover ACORNFERNO',
+          'g1.page': 'Enter and play',
+          'g1.page2': 'Go to the ACORNFERNO page',
+          'g1.d': 'A squirrel owes the devil and has to pay it off with bullets. Pixel art characters in a 3D world, sharp humor and frantic matches to play with friends on the same couch.',
+          'g1.f1': 'Genre', 'g1.f1d': 'Satirical 2.5D pixel art action',
+          'g1.f2': 'Players', 'g1.f2d': 'Up to 4 on the couch and 8 online',
+          'g1.f3': 'Status', 'g1.f3d': 'In development, made with Godot 4',
+          'g1.f4': 'Age', 'g1.age': 'Adults only (18+)',
+          'g1.vm1': 'acornferno/assets/video/arena_en.mp4', 'g1.vm2': 'acornferno/assets/video/carrera_en.mp4', 'g1.vm3': 'acornferno/assets/video/historia_en.mp4',
+          'g1.m3': 'Story', 'g1.m3d': 'Nogal owes seven souls. Cross the valley, from the saloon to the devil\'s basement, to pay them back.',
+          'g1.m3a': 'Seven chapters, each with its boss', 'g1.m3b': 'Henchmen, clues and minigames', 'g1.m3c': 'Three endings', 'g1.m3go': 'See Story',
+          'g1.m2': 'Race', 'g1.m2d': 'Armed cars and zero brakes. Grab weapons on the track and save your turbo for the end.',
+          'g1.m2a': 'Eight tracks across the valley', 'g1.m2b': 'A car for every character', 'g1.m2c': 'Up to eight racers', 'g1.m2go': 'See Race',
+          'g1.m1': 'Arena', 'g1.m1d': 'Free-for-all, no truce. Whoever falls respawns with interest.',
+          'g1.m1a': 'Eight fighters, fifteen weapons', 'g1.m1b': 'Up to four in split screen', 'g1.m1c': 'Up to eight online, with bots', 'g1.m1go': 'See Arena',
+          'g1.cast': 'Meet the debtors',
           'g1.cta': 'Let me know when it launches'
         }
       };
@@ -1509,6 +1579,18 @@
         }
         status.classList.add('show');
       });
+
+      // Videos de los modos: solo corren a la vista y si la persona acepta movimiento
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var play = function (v) { var p = v.play(); if (p) p.catch(function () {}); };
+        var vio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.target.visible = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('.gmode video').forEach(function (v) {
+          v.muted = true; vio.observe(v);
+          v.addEventListener('emptied', function () { if (v.visible) setTimeout(play, 0, v); });
+        });
+      }
 
       // Animación de entrada
       var reveals = document.querySelectorAll('.reveal');
