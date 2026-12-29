@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ACORNFERNO | Próximamente en Steam para PC, Mac y Linux</title>
+  <meta name="description" content="Una ardilla le debe al diablo y tiene que pagar a balazos. Historia, carreras y arena en pixel art. Próximamente en Steam para PC, Mac y Linux.">
+  <meta name="theme-color" content="#170A1A">
+  <link rel="canonical" href="https://totolab-ni.com/acornferno/">
+  <link rel="icon" type="image/png" href="assets/icono.png">
+  <link rel="apple-touch-icon" href="assets/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TotoLab">
+  <meta property="og:url" content="https://totolab-ni.com/acornferno/">
+  <meta property="og:title" content="ACORNFERNO · Próximamente en Steam">
+  <meta property="og:description" content="Una ardilla le debe al diablo y tiene que pagar a balazos. PC, Mac y Linux.">
+  <meta property="og:image" content="https://totolab-ni.com/acornferno/assets/og.jpg">
+  <meta property="og:image:width" content="920">
+  <meta property="og:image:height" content="430">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/logo.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="juego.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#trailer" data-t="skip">Saltar al contenido</a>
+
+  <div class="carga" id="carga" aria-hidden="true">
+    <div class="carga-papel"><i></i><i></i><i></i><i></i><b></b></div>
+    <p data-t="load">Leyendo la letra chica…</p>
+  </div>
+
+  <header class="barra">
+    <a class="casa" href="../" data-ta="aria-label:home" aria-label="Volver a TotoLab"><img src="../assets/logo-totolab.png" alt="" width="32" height="32"><span>TotoLab</span></a>
+    <div class="mandos">
+      <button type="button" id="sonido" aria-pressed="false" data-ta="aria-label:sound" aria-label="Sonido">
+        <svg viewBox="0 0 16 16" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/><path class="on" fill="currentColor" d="M10 6h1v4h-1zM12 4h1v8h-1z"/><path class="off" fill="currentColor" d="M10 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/></svg>
+      </button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="escena" id="escena" aria-labelledby="titulo">
+      <div class="lienzo" id="lienzo">
+        <canvas id="juego" tabindex="0" role="img" data-ta="aria-label:canvas" aria-label="Minijuego: Nogal dispara a los cobradores del diablo. Apunta con el mouse o las flechas y dispara con clic o la barra espaciadora."></canvas>
+        <div class="globo" id="globo" aria-hidden="true"></div>
+      </div>
+      <div class="rotulo">
+        <h1 id="titulo"><img src="assets/logo.webp" alt="ACORNFERNO" width="1496" height="856"></h1>
+      </div>
+      <div class="tablero">
+        <div class="deuda">
+          <p class="lugar" id="lugar"></p>
+          <p class="deuda-t"><span data-t="debt">Deuda</span> <span class="sr" id="deuda-sr"></span></p>
+          <div class="almas" id="almas" aria-hidden="true"></div>
+          <p class="pista" id="pista" data-t="hint">Dispara: clic o toca a los cobradores</p>
+        </div>
+        <a class="cartel" href="#contrato">
+          <strong data-t="soon">Próximamente en Steam</strong>
+          <span>PC · Mac · Linux</span>
+        </a>
+      </div>
+      <div class="fin" id="fin" role="dialog" aria-labelledby="fin-t" hidden>
+        <p class="fin-t" id="fin-t" data-t="end.t">Deuda pagada</p>
+        <p data-t="end.d">Siete almas, ni una más. Lástima que nadie lee los intereses.</p>
+        <div class="fila">
+          <button type="button" class="boton" id="otra" data-t="end.again">Endeudarme otra vez</button>
+          <a class="boton claro" href="#contrato" data-t="end.sign">Leer el contrato</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trailer ancho" id="trailer" aria-labelledby="trailer-t">
+      <div class="trailer-txt">
+        <h2 id="trailer-t" data-t="tr.t">Le debes al diablo. Y el diablo cobra con intereses.</h2>
+        <p data-t="tr.d">Nogal firmó por una ronda de tragos y despertó con una deuda de siete almas. Ahora le toca cruzar el valle, jefe por jefe, hasta la oficina de Don Brasas.</p>
+      </div>
+      <div class="marco">
+        <video id="video-trailer" controls playsinline preload="none" poster="assets/ilustracion.webp" width="960" height="540" data-ta="aria-label:tr.v" aria-label="Tráiler de ACORNFERNO"></video>
+        <button type="button" class="play" id="play"><span data-t="tr.play">Ver el tráiler</span></button>
+      </div>
+    </section>
+
+    <section class="modos" aria-labelledby="modos-t">
+      <h2 class="sr" id="modos-t" data-t="mo.t">Modos de juego</h2>
+      <video id="video-modo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="modos-in ancho">
+        <div class="menu" role="tablist" aria-orientation="vertical" data-ta="aria-label:mo.t" aria-label="Modos de juego">
+          <button type="button" role="tab" id="tab-historia" aria-controls="panel" data-modo="historia" aria-selected="true" data-t="mo.h">Historia</button>
+          <button type="button" role="tab" id="tab-carrera" aria-controls="panel" data-modo="carrera" aria-selected="false" tabindex="-1" data-t="mo.c">Carrera</button>
+          <button type="button" role="tab" id="tab-arena" aria-controls="panel" data-modo="arena" aria-selected="false" tabindex="-1" data-t="mo.a">Arena</button>
+        </div>
+        <div class="ficha" role="tabpanel" id="panel" aria-labelledby="tab-historia" tabindex="0">
+          <p class="ficha-t" id="modo-t"></p>
+          <p id="modo-d"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="plantel ancho" aria-labelledby="plantel-t">
+      <h2 id="plantel-t" data-t="ro.t">Elige a quién endeudar</h2>
+      <div class="seleccion">
+        <div class="caras" id="caras" role="group" data-ta="aria-label:ro.g" aria-label="Personajes"></div>
+        <div class="podio">
+          <canvas id="figura" width="120" height="112" role="img"></canvas>
+          <p data-t="ro.drag">Arrastra para girar</p>
+        </div>
+        <div class="datos" aria-live="polite">
+          <h3 id="p-nombre"></h3>
+          <p class="especie" id="p-especie"></p>
+          <p class="cita" id="p-cita"></p>
+          <p id="p-bio"></p>
+          <dl>
+            <div><dt data-t="ro.life">Vida</dt><dd><i id="b-vida"></i></dd></div>
+            <div><dt data-t="ro.speed">Velocidad</dt><dd><i id="b-vel"></i></dd></div>
+          </dl>
+          <div class="auto"><canvas id="auto" width="104" height="76" aria-hidden="true"></canvas><p id="p-auto"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="firma" id="contrato" aria-labelledby="contrato-t">
+      <div class="ancho firma-in">
+        <div class="papel">
+          <h2 id="contrato-t" data-t="co.t">Contrato con el diablo</h2>
+          <p data-t="co.d">Yo, quien firma abajo, acepto esperar con paciencia (o sin ella) la salida de ACORNFERNO en las siguientes condiciones:</p>
+          <dl class="clausulas">
+            <div><dt data-t="co.shop">Tienda</dt><dd>Steam</dd></div>
+            <div><dt data-t="co.date">Fecha</dt><dd data-t="co.soon">Próximamente</dd></div>
+            <div><dt data-t="co.plat">Plataformas</dt><dd>PC, Mac, Linux</dd></div>
+            <div><dt data-t="co.age">Edad</dt><dd data-t="co.adult">Solo mayores de 18 años</dd></div>
+          </dl>
+          <div class="linea">
+            <canvas id="rubrica" role="img" data-ta="aria-label:co.sign" aria-label="Firma aquí"></canvas>
+            <span class="x" aria-hidden="true">X</span>
+            <span class="aqui" id="aqui" data-t="co.sign">Firma aquí</span>
+            <strong class="sello" id="sello" data-t="co.stamp">Alma aceptada</strong>
+          </div>
+          <p class="chica" data-t="co.small">Letra chica: esta firma es de mentira. No se guarda ni se envía a ninguna parte.</p>
+          <div class="fila">
+            <a class="boton" id="correo" href="mailto:totolab2025@gmail.com" data-t="co.mail">Avísenme cuando salga</a>
+            <button type="button" class="boton hueco" id="borrar" hidden data-t="co.clear">Romper el contrato</button>
+          </div>
+        </div>
+        <div class="diablo">
+          <p class="dice" id="dice" data-t="co.devil">Firme aquí, campeón.</p>
+          <canvas id="brasas" width="80" height="96" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie ancho">
+    <p><a href="../">TotoLab</a> · Managua, Nicaragua</p>
+    <p data-t="foot">ACORNFERNO está en desarrollo. Juego para mayores de 18 años.</p>
+  </footer>
+  <script src="juego.js"></script>
+</body>
+</html>

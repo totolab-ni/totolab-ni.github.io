@@ -391,6 +391,7 @@
     .game-media { position: relative; background: #1A1420; display: grid; align-content: center; gap: 10px; padding: 12px; }
     .game-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: pixelated; }
     .game-hero { position: relative; }
+    .game-hero a { display: block; border-radius: 8px; }
     .game-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (min-width: 600px) { .game-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .game-thumbs a { display: block; border-radius: 6px; }
@@ -924,7 +925,7 @@
           <div class="game-media">
             <div class="game-hero">
               <span class="soon" data-i18n="games.soon">Próximamente</span>
-              <img src="assets/games/acornferno-portada.webp" alt="Portada de ACORNFERNO: la ardilla Nogal con una escopeta junto al diablo Don Brasas" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async">
+              <a href="acornferno/" data-i18n-attr="aria-label:g1.page" aria-label="Conocer ACORNFERNO"><img src="assets/games/acornferno-portada.webp" alt="Portada de ACORNFERNO: la ardilla Nogal con una escopeta junto al diablo Don Brasas" data-i18n-attr="alt:games.alt1" width="1280" height="720" loading="lazy" decoding="async"></a>
             </div>
             <div class="game-thumbs">
               <a href="assets/games/acornferno-carrera-casino.webp" target="_blank" rel="noopener"><img src="assets/games/acornferno-carrera-casino.webp" alt="Carrera nocturna entre casinos con autos armados" data-i18n-attr="alt:games.alt2" width="1280" height="720" loading="lazy" decoding="async"></a>
@@ -957,6 +958,7 @@
             </ul>
             <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Pixel art</li></ul>
             <div class="oss-actions">
+              <a class="btn btn-cta" href="acornferno/"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="g1.page">Conocer ACORNFERNO</span></a>
               <a class="btn btn-outline" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="g1.cta">Avísenme cuando salga</span></a>
             </div>
           </div>
@@ -1373,6 +1375,7 @@
           'g1.m3d': 'Seven bosses, their henchmen and a debt to pay.',
           'g1.steam': 'Coming soon to Steam',
           'g1.age': 'Adults only (18+)',
+          'g1.page': 'Discover ACORNFERNO',
           'g1.cta': 'Let me know when it launches'
         }
       };
